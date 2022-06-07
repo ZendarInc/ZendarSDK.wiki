@@ -64,6 +64,8 @@ Stop();
 
 ### Subscribe to Topics
 ```
+using TrackerState = zpb::tracker::message::TrackerState;
+
 static void
 SubscribeTrackerStates();
 
@@ -74,6 +76,8 @@ static std::unique_ptr<TrackerState>
 NextTrackerState();
 
 
+using HousekeepingReport = zpb::telem::HousekeepingReport;
+
 static void
 SubscribeHousekeepingReports();
 
@@ -83,6 +87,8 @@ UnsubscribeHousekeepingReports();
 static std::unique_ptr<HousekeepingReport>
 NextHousekeepingReport();
 
+
+using LogMessage = zpb::telem::LogMessage;
 
 static void
 SubscribeLogMessages();
