@@ -4,26 +4,15 @@ Each TrackState corresponds to detection found on a single radar frame.
 ```
 message TrackerState {
     enum Version {
-
         VERSION_01 = 1;
     }
-
-    optional Version               version      = 4 [default=VERSION_00];
     optional zpb.Metadata          meta         = 1;
     repeated Point                 detection    = 2;
-    repeated Cluster               cluster      = 3;
 }
 
 // A point marks where the target is being detected
 message Point {
-    reserved 10, 11;
-    reserved "doa_snr", "rd_mean_snr";
-
-    // Timestamp of the pulse when the point was detected.
-    required TimeRecord timestamp               = 1;
-
-    // position of the point, which may be in ECEF (V00) or vehicle-relative
-    // (V01), depending on the TrackerState version.
+    // position of the point in vehicle-relative coordinate
     required Vec3d      position                = 2;
 
     // magnitude: magnitude of the coefficient in the DOA
@@ -57,12 +46,6 @@ message Point {
     // rd_mean_snr_db = 20log10(mean_vx(|N+S|) / mean_local(|N|))
     // where S is the signal and N the noise
     optional float      rd_mean_snr_db          = 14;
-
-    // id of the cluster which this point belongs to
-    optional uint64     cluster_id              = 12;
-
-    // which radar(s) produced this point.
-    repeated uint32     radars                  = 15;
 }
 
 message Metadata {
